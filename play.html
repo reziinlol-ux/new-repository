@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Spiel – Spiele-Portal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -10,32 +11,60 @@
   <header class="topbar">
     <a href="index.html" class="back">← Zurück</a>
     <h1 id="title">Spiel</h1>
-    <button id="toggle-kb" type="button">⌨️ Keyboard</button>
+    <div class="actions">
+      <button id="theater" type="button" title="Kino-Modus">🎬 Kino</button>
+      <button id="fullscreen" type="button" title="Vollbild mit Leiste">⛶ Vollbild</button>
+      <button id="toggle-kb" type="button">⌨️</button>
+    </div>
   </header>
 
-  <div class="player">
+  <div id="stage" class="player">
     <iframe id="game" allow="autoplay; fullscreen; gamepad; keyboard-map" allowfullscreen></iframe>
     <p id="missing" class="empty" hidden>Spiel nicht gefunden.</p>
   </div>
 
-  <section id="kb" class="kb-overlay" hidden aria-label="Keyboard-Emulator">
+  <section id="kb" class="kb-overlay" hidden aria-label="Keyboard- und Maus-Emulator">
     <div class="kb-head">
-      <strong>Keyboard-Emulator</strong>
+      <strong>Emulator</strong>
       <button id="kb-min" type="button" title="Einklappen">–</button>
     </div>
     <div class="kb-body">
-      <div class="wasd">
-        <button class="key" data-key="w" data-code="KeyW">W</button>
-        <button class="key" data-key="a" data-code="KeyA">A</button>
-        <button class="key" data-key="s" data-code="KeyS">S</button>
-        <button class="key" data-key="d" data-code="KeyD">D</button>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="keys" role="tab">Tasten</button>
+        <button type="button" class="tab" data-tab="mouse" role="tab">Maus</button>
       </div>
-      <div class="kb-extra" id="extra-keys"></div>
-      <form id="kb-add" class="kb-add" autocomplete="off">
-        <input id="kb-input" maxlength="12" placeholder="Taste, z. B. E" />
-        <button type="submit">+ Hinzufügen</button>
-      </form>
-      <p class="hint">Klicken oder die Taste auf deiner Tastatur drücken. Die Buttons bleiben pro Spiel gespeichert.</p>
+
+      <div id="tab-keys" class="tabpanel">
+        <div class="wasd">
+          <button class="key" data-key="w" data-code="KeyW">W</button>
+          <button class="key" data-key="a" data-code="KeyA">A</button>
+          <button class="key" data-key="s" data-code="KeyS">S</button>
+          <button class="key" data-key="d" data-code="KeyD">D</button>
+        </div>
+        <div class="kb-extra" id="extra-keys"></div>
+        <form id="kb-add" class="kb-add" autocomplete="off">
+          <input id="kb-input" maxlength="12" placeholder="Taste, z. B. E" />
+          <button type="submit">+ Hinzufügen</button>
+        </form>
+      </div>
+
+      <div id="tab-mouse" class="tabpanel" hidden>
+        <div id="pad" class="pad" role="application" aria-label="Klickfläche">
+          <div id="pad-dot" class="pad-dot"></div>
+          <span class="pad-hint">Tippen, um die Klickstelle zu setzen</span>
+        </div>
+        <div class="mouse-buttons">
+          <button type="button" class="mbtn" data-button="0">Links</button>
+          <button type="button" class="mbtn" data-button="2">Rechts</button>
+          <button type="button" class="mbtn" data-button="1">Mitte</button>
+          <button type="button" class="mbtn" id="dbl">Doppelklick</button>
+        </div>
+        <label class="row">
+          <input type="checkbox" id="auto-center" checked /> Klickstelle ist die Mitte des Spiels
+        </label>
+      </div>
+
+      <p class="hint">Am PC: Tasten W A S D oder eigene Buchstaben drücken. Maus-Klicks auf der Fläche werden an die gesetzte Stelle geschickt. Spiele auf fremden Domains nehmen Klicks nur an, wenn sie das Protokoll unterstützen (siehe keyboard.js).</p>
     </div>
   </section>
 

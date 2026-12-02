@@ -13,6 +13,7 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #111827; color
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #374151; }
 .card span { padding: .5rem .6rem; font-size: .9rem; }
 .empty { padding: 2rem; text-align: center; opacity: .8; }
+.more { display: block; margin: 0 auto 2rem; padding: .6rem 1.4rem; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
 
 .player-page { height: 100vh; display: flex; flex-direction: column; }
 .player { flex: 1; position: relative; }
@@ -36,3 +37,56 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #111827; color
 .kb-add input { flex: 1; min-width: 0; padding: .4rem .5rem; border-radius: 8px; border: 1px solid #4b5563; background: #111827; color: inherit; text-transform: uppercase; }
 .kb-add button { padding: .4rem .6rem; border-radius: 8px; border: 0; background: #2563eb; color: #fff; cursor: pointer; white-space: nowrap; }
 .hint { margin: 0; font-size: .75rem; opacity: .65; }
+
+/* ---------- player: actions, theater, fullscreen ---------- */
+.topbar .actions { margin-left: auto; display: flex; gap: .5rem; flex-wrap: wrap; }
+.player-page { height: 100vh; height: 100dvh; }
+.player-page .topbar h1 { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player { flex: 1; position: relative; min-height: 0; }
+body.theater .player { flex: none; height: calc(100dvh - 64px); width: 100%; background: #000; }
+body.theater .player-page { height: auto; min-height: 100dvh; }
+body.theater #game { height: 100%; }
+body.fs .topbar { position: fixed; top: 0; left: 0; right: 0; }
+body.fs .player { position: fixed; inset: 0; padding-top: 56px; }
+body.fs .player-page { height: 100dvh; }
+
+/* ---------- emulator tabs, pad ---------- */
+.tabs { display: flex; gap: 6px; }
+.tab { flex: 1; padding: .4rem; border-radius: 8px; border: 1px solid #4b5563; background: transparent; color: inherit; cursor: pointer; }
+.tab.active { background: #2563eb; border-color: #2563eb; }
+.tabpanel[hidden] { display: none; }
+.pad { position: relative; height: 150px; border-radius: 10px; border: 1px dashed #4b5563; background: #0b1220; touch-action: none; cursor: crosshair; overflow: hidden; }
+.pad-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #f43f5e; box-shadow: 0 0 0 4px rgba(244,63,94,.3); pointer-events: none; }
+.pad-dot[hidden] { display: none; }
+.pad-hint { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: .7rem; opacity: .5; pointer-events: none; }
+.mouse-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: .5rem; }
+.mbtn { min-height: 44px; border-radius: 8px; border: 1px solid #4b5563; background: #374151; color: #fff; font-weight: 600; cursor: pointer; }
+.mbtn:active { background: #2563eb; }
+.row { font-size: .85rem; display: flex; gap: 6px; align-items: center; margin-top: .5rem; }
+
+/* ---------- touch / iPad / phone ---------- */
+button, a.card, .key, .mbtn, .tab { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.topbar button, .more { min-height: 40px; }
+input, select, textarea { font-size: 16px; } /* prevents iOS zoom on focus */
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .75rem; padding: .75rem; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: .6rem .75rem; gap: .5rem; }
+  .topbar h1 { font-size: 1.05rem; }
+  .topbar input { flex-basis: 100%; max-width: none; order: 3; }
+  .count { order: 4; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card span { font-size: .85rem; }
+  .player-page .topbar { flex-wrap: nowrap; }
+  .player-page .topbar h1 { font-size: .95rem; }
+  .actions button { padding: .4rem .6rem; font-size: .85rem; }
+  .kb-overlay { left: .5rem; right: .5rem; bottom: .5rem; width: auto; max-height: 55dvh; overflow: auto; }
+}
+@media (min-width: 641px) and (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .kb-overlay { max-height: 80dvh; }
+}
