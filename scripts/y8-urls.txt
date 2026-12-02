@@ -1,0 +1,3 @@
+# Eine Spiel-URL von y8.com pro Zeile. Zeilen mit # werden ignoriert.
+# Beispiel:
+# https://www.y8.com/games/<spielname>

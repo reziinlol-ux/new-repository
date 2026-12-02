@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spiel – Spiele-Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="player-page">
+  <header class="topbar">
+    <a href="index.html" class="back">← Zurück</a>
+    <h1 id="title">Spiel</h1>
+    <button id="toggle-kb" type="button">⌨️ Keyboard</button>
+  </header>
+
+  <div class="player">
+    <iframe id="game" allow="autoplay; fullscreen; gamepad; keyboard-map" allowfullscreen></iframe>
+    <p id="missing" class="empty" hidden>Spiel nicht gefunden.</p>
+  </div>
+
+  <section id="kb" class="kb-overlay" hidden aria-label="Keyboard-Emulator">
+    <div class="kb-head">
+      <strong>Keyboard-Emulator</strong>
+      <button id="kb-min" type="button" title="Einklappen">–</button>
+    </div>
+    <div class="kb-body">
+      <div class="wasd">
+        <button class="key" data-key="w" data-code="KeyW">W</button>
+        <button class="key" data-key="a" data-code="KeyA">A</button>
+        <button class="key" data-key="s" data-code="KeyS">S</button>
+        <button class="key" data-key="d" data-code="KeyD">D</button>
+      </div>
+      <div class="kb-extra" id="extra-keys"></div>
+      <form id="kb-add" class="kb-add" autocomplete="off">
+        <input id="kb-input" maxlength="12" placeholder="Taste, z. B. E" />
+        <button type="submit">+ Hinzufügen</button>
+      </form>
+      <p class="hint">Klicken oder die Taste auf deiner Tastatur drücken. Die Buttons bleiben pro Spiel gespeichert.</p>
+    </div>
+  </section>
+
+  <script src="keyboard.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
